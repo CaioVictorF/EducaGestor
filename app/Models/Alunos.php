@@ -42,6 +42,10 @@ class Alunos extends Model
 
     public function isPendente(): bool{
         return $this->proxima_cobranca->lte(Carbon::today());
+        /* retorna a data da próxima cobrança do aluno.
+        lte é uma função do carbon, onde ele vai comparar 
+        a data da próxima cobrança com a de hoje(Carbon::today())
+        */
     }
 
     
