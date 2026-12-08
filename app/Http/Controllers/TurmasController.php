@@ -10,8 +10,8 @@ use App\Models\Turmas;
 class TurmasController extends Controller
 {
     public function index(){
-        //Recuperando registros do Banco de dados
-        $turmas = Turmas::orderBy('id')->get();
+        //Recuperando registros do Banco de dados (com a contagem de alunos de cada turma)
+        $turmas = Turmas::withCount('alunos')->orderBy('id')->get();
 
         return view('turmas.index', ['turmas' => $turmas]);
     }

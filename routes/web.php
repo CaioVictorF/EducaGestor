@@ -1,17 +1,11 @@
 <?php
 
-use App\Http\Controllers\TurmasController;
 use App\Http\Controllers\AlunosController;
-use App\Livewire\Settings\Appearance;
-use App\Livewire\Settings\Password;
-use App\Livewire\Settings\Profile;
-use App\Livewire\Settings\TwoFactor;
+use App\Http\Controllers\TurmasController;
 use Illuminate\Support\Facades\Route;
-use Laravel\Fortify\Features;
 
-/*Route::get('/', function () {
-    return view('welcome');
-})->name('home');*/
+// A raiz do site abre a listagem de turmas.
+Route::redirect('/', '/turmas')->name('home');
 
 // Essa rota puxa a página de turmas acessando a classe TurmasController, utilizando o método index.
 Route::get('/turmas', [TurmasController::class, 'index'])->name('turmas.index');

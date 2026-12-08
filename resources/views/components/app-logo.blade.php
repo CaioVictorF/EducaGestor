@@ -1,6 +1,9 @@
-<div class="flex aspect-square size-8 items-center justify-center rounded-md bg-accent-content text-accent-foreground">
-    <x-app-logo-icon class="size-5 fill-current text-white dark:text-black" />
-</div>
-<div class="ms-1 grid flex-1 text-start text-sm">
-    <span class="mb-0.5 truncate leading-tight font-semibold">Laravel Starter Kit</span>
-</div>
+<a
+    {{ $attributes->merge(['class' => 'flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2']) }}
+    href="{{ route('turmas.index') }}"
+>
+    <span class="flex size-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm shadow-indigo-600/20">
+        <x-app-logo-icon class="size-5" />
+    </span>
+    <span class="text-lg font-bold tracking-tight text-slate-900">Educa<span class="text-indigo-600">Gestor</span></span>
+</a>

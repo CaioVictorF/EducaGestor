@@ -29,14 +29,13 @@ class Alunos extends Model
         // cada aluno pertence a uma turma
     }
 
-    Protected static function booted(){
-        static::creating(function ($aluno) { //evento que será executado antes de salvar um registro no BD
-           $aluno->proxima_cobranca = $aluno->matricula->copy()->addMonth();
-           /*
-            $aluno->matricula pega a data de matricula do aluno q é um objeto carbon, 
-            vai criar uma cópia desse objeto para não alterar a data original e 
-                soma 1 mês a essa cópia com o addMonth(). Tudo é atribuído à $aluno->proxima_cobranca
-            */
+    protected static function booted(): void
+    {
+        static::saving(function (Alunos $aluno) {
+            // Sempre que a matrícula for criada ou alterada, recalcula a primeira cobrança.
+            if ($aluno->isDirty('matricula')) {
+                $aluno->proxima_cobranca = $aluno->matricula->copy()->addMonth();
+            }
         });
     }
 
